@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.3-alpha - 2026-12-16
+
+First alpha of the rewritten driver: tested with simulated buses, a kernel devices folder and an emulated DS2480B only, not yet with real 1-Wire hardware.
+
 - The driver is rewritten for Linux on the Raspberry Pi (32-bit and 64-bit) and other Linux computers.
 - Sensors through the kernel's 1-Wire subsystem (w1-gpio, DS2490, DS2482 with the kernel module): w1_slave with the scratchpad decoded, or the bulk conversion (therm_bulk_read) when the kernel allows it.
 - The driver's own bus masters, without kernel modules: DS2482-100 and DS2482-800 I2C bridges (strong pull-up for parasite power, eight channels) and DS2480B serial adapters (search accelerator).

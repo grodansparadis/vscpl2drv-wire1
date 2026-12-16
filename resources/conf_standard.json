@@ -1,0 +1,39 @@
+{
+    "debug" : true,
+    "write" : false,
+    "rx-filter" : "0,0,0,-,0,0,0,-",
+    "max-queue-size" : 32000,
+    "interval" : 10,
+    "unit" : "C",
+    "vscp-class" : 10,
+    "coding" : "float",
+    "index" : 0,
+    "zone" : 0,
+    "subzone" : 0,
+    "autodetect" : true,
+    "guid-from-id" : false,
+    "resolution" : 0,
+    "rescan" : 60,
+    "error-count" : 3,
+    "report-errors" : true,
+    "buses" : [
+      { "type" : "simulate", "name" : "simulated bus", "sensors" : [
+        { "id" : "28-000001a2b3c4", "temperature" : 21.5 },
+        { "id" : "10-000802b4c5d6", "temperature" : -4.25 }
+      ] }
+    ],
+    "sensors" : [
+      { "id" : "28-000001a2b3c4", "name" : "Living room", "index" : 0, "zone" : 0, "subzone" : 0, "offset" : 0.0 }
+    ],
+    "logging" : {
+      "console-enable-log": true,
+      "console-log-level" : "info",
+      "console-pattern" : "[vscpl2drv-wire1 %c] [%^%l%$] %v",
+      "file-enable-log": true,
+      "file-log-level" : "debug",
+      "file-pattern" : "[vscpl2drv-wire1 %c] [%^%l%$] %v",
+      "file-path" : "/tmp/vscpl2drv-wire1.log",
+      "file-max-size" : 5242880,
+      "file-max-files" : 7
+    }
+}

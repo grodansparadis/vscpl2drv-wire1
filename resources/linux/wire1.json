@@ -1,0 +1,34 @@
+{
+    "debug" : false,
+    "write" : false,
+    "rx-filter" : "0,0,0,-,0,0,0,-",
+    "max-queue-size" : 32000,
+    "interval" : 30,
+    "unit" : "C",
+    "vscp-class" : 10,
+    "coding" : "float",
+    "index" : 0,
+    "zone" : 0,
+    "subzone" : 0,
+    "autodetect" : true,
+    "guid-from-id" : false,
+    "resolution" : 0,
+    "rescan" : 60,
+    "error-count" : 3,
+    "report-errors" : true,
+    "buses" : [
+    ],
+    "sensors" : [
+    ],
+    "logging" : {
+      "console-enable-log": false,
+      "console-log-level" : "info",
+      "console-pattern" : "[vscpl2drv-wire1 %c] [%^%l%$] %v",
+      "file-enable-log": true,
+      "file-log-level" : "info",
+      "file-pattern" : "[vscpl2drv-wire1 %c] [%^%l%$] %v",
+      "file-path" : "/var/log/vscp/vscpl2drv-wire1.log",
+      "file-max-size" : 5242880,
+      "file-max-files" : 7
+    }
+}

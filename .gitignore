@@ -30,3 +30,12 @@
 *.exe
 *.out
 *.app
+
+
+build
+
+# Codacy tooling
+.codacy/
+
+# The PDF manual made locally by docs/tools/make-pdf.mjs
+docs/vscpl2drv-wire1.pdf

@@ -1,0 +1,104 @@
+name: Build (Raspberry Pi, reusable)
+
+# Called by build-raspberry-pi-arm64.yml and build-raspberry-pi-armhf.yml so
+# that each architecture has its own workflow and status badge. The driver is
+# cross-compiled in Debian bookworm (the base of Raspberry Pi OS) and the test
+# runs under QEMU user emulation.
+
+on:
+  workflow_call:
+    inputs:
+      arch:
+        description: Debian architecture (arm64 or armhf)
+        required: true
+        type: string
+      triplet:
+        description: GNU target triplet
+        required: true
+        type: string
+      processor:
+        description: CMAKE_SYSTEM_PROCESSOR value
+        required: true
+        type: string
+      compiler_package:
+        description: Debian cross-compiler package
+        required: true
+        type: string
+      c_compiler:
+        description: C cross-compiler
+        required: true
+        type: string
+      cxx_compiler:
+        description: C++ cross-compiler
+        required: true
+        type: string
+      qemu:
+        description: QEMU user emulator that runs the test
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  raspberry-pi:
+    name: Raspberry Pi ${{ inputs.arch }}
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+
+    steps:
+      - name: Install checkout dependencies
+        run: apt-get update && apt-get install --yes ca-certificates git
+
+      - uses: actions/checkout@v7
+
+      - name: Install cross-build dependencies
+        run: |
+          dpkg --add-architecture ${{ inputs.arch }}
+          apt-get update
+          apt-get install --yes cmake make pandoc file qemu-user-static ${{ inputs.compiler_package }} libexpat1-dev:${{ inputs.arch }} libssl-dev:${{ inputs.arch }} libstdc++6:${{ inputs.arch }}
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_SYSTEM_NAME=Linux
+          -DCMAKE_SYSTEM_PROCESSOR=${{ inputs.processor }}
+          -DCMAKE_C_COMPILER=${{ inputs.c_compiler }}
+          -DCMAKE_CXX_COMPILER=${{ inputs.cxx_compiler }}
+          -DCPACK_DEBIAN_PACKAGE_ARCHITECTURE=${{ inputs.arch }}
+          -DOPENSSL_INCLUDE_DIR=/usr/include
+          -DOPENSSL_SSL_LIBRARY=/usr/lib/${{ inputs.triplet }}/libssl.so
+          -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/${{ inputs.triplet }}/libcrypto.so
+          -DEXPAT_INCLUDE_DIR=/usr/include
+          -DEXPAT_LIBRARY=/usr/lib/${{ inputs.triplet }}/libexpat.so
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      # libstdc++6 of the target architecture lets QEMU run the test with the
+      # target's own libraries (multiarch), without QEMU_LD_PREFIX
+      - name: Test (QEMU)
+        run: |
+          file build/libvscpl2drv-wire1.so
+          ${{ inputs.qemu }} build/test-wire1 build/libvscpl2drv-wire1.so
+
+      - name: Package
+        run: cpack --config build/CPackConfig.cmake -G DEB -C Release -B build/packages
+
+      - name: Write SHA256SUMS
+        id: sha256sums
+        continue-on-error: true
+        shell: bash
+        run: |
+          bash "${GITHUB_WORKSPACE}/.github/scripts/write-sha256sums.sh" "SHA256SUMS-vscpl2drv-wire1-raspberry-pi-${{ inputs.arch }}" <<'SHA256SUMS_PATTERNS'
+          build/packages/*.deb
+          SHA256SUMS_PATTERNS
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: vscpl2drv-wire1-raspberry-pi-${{ inputs.arch }}
+          path: |
+            build/packages/*.deb
+            ${{ steps.sha256sums.outputs.file }}
+          if-no-files-found: error

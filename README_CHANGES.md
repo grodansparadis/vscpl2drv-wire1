@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 ## v2026.12.3-alpha - 2026-12-16
 
 First alpha of the rewritten driver: tested with simulated buses, a kernel devices folder and an emulated DS2480B only, not yet with real 1-Wire hardware.

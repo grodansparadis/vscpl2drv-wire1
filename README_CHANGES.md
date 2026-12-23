@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.5-alpha - 2026-12-23
+
+Alpha: tested with simulated buses, a kernel devices folder and an emulated DS2480B only, not yet with real 1-Wire hardware.
+
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - Fix: a log file that cannot be opened no longer stops the driver: it is reported, and the driver logs without it. The log file is only opened when file logging is enabled.
 - Fix: debug and trace messages reach the log when its level asks for them (the logger itself held them back at info).

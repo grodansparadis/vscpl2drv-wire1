@@ -31,9 +31,9 @@
 */
 #define VSCPL2DRV_WIRE1_MAJOR_VERSION 2026
 #define VSCPL2DRV_WIRE1_MINOR_VERSION 12
-#define VSCPL2DRV_WIRE1_PATCH_VERSION 5
+#define VSCPL2DRV_WIRE1_PATCH_VERSION 6
 
-#define VSCPL2DRV_WIRE1_DISPLAY_VERSION "2026.12.5"
+#define VSCPL2DRV_WIRE1_DISPLAY_VERSION "2026.12.6"
 
 #define VSCPL2DRV_WIRE1_COPYRIGHT                                           \
   "Copyright (C) 2000-2026 Ake Hedman and contributors, the VSCP project, "    \

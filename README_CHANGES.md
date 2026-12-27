@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- vscp library b77097bc: VSCP event dates read from JSON and XML were one month late, and the legacy JSON key `vscpObId` is read
 ## v2026.12.5-alpha - 2026-12-23
 
 Alpha: tested with simulated buses, a kernel devices folder and an emulated DS2480B only, not yet with real 1-Wire hardware.

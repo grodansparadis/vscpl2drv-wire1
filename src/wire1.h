@@ -4,7 +4,7 @@
 //
 // The MIT License (MIT)
 //
-// Copyright © 2000-2026 Ake Hedman and contributors, the VSCP Project
+// Copyright © 2000-2027 Ake Hedman and contributors, the VSCP Project
 // <info@vscp.org>
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -74,7 +74,7 @@ using json = nlohmann::json;
 // Maximum number of events in the send queue
 const uint16_t MAX_ITEMS_IN_QUEUE = 32000;
 
-#define DRIVER_COPYRIGHT "Copyright © 2000-2026 Ake Hedman, the VSCP Project, https://www.vscp.org"
+#define DRIVER_COPYRIGHT "Copyright © 2000-2027 Ake Hedman, the VSCP Project, https://www.vscp.org"
 
 // Temperature units (the VSCP unit codes of a temperature)
 #define W1_UNIT_KELVIN     0
